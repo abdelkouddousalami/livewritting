@@ -1,0 +1,184 @@
+/* ============================================
+   App.css — Black & White Classic Design
+   ============================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --black: #0a0a0a;
+  --dark: #1c1c1c;
+  --mid: #555;
+  --muted: #999;
+  --border: #d0d0d0;
+  --border-light: #e8e8e8;
+  --bg: #f7f7f5;
+  --white: #ffffff;
+  --panel-form-bg: #fafafa;
+  --panel-preview-bg: #f4f4f2;
+}
+
+body {
+  font-family: "Georgia", "Times New Roman", serif;
+  background: var(--bg);
+  color: var(--black);
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  animation: appFadeIn 0.6s ease both;
+}
+
+@keyframes appFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ===== Header ===== */
+.app-header {
+  background: var(--black);
+  color: var(--white);
+  padding: 22px 40px 18px;
+  text-align: center;
+  position: relative;
+  animation: slideDown 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-100%); opacity: 0; }
+  to   { transform: translateY(0);     opacity: 1; }
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 6px;
+}
+
+.header-rule {
+  flex: 1;
+  max-width: 80px;
+  height: 1px;
+  background: rgba(255,255,255,0.3);
+  display: block;
+}
+
+.app-header h1 {
+  font-size: 1.45rem;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  font-family: "Georgia", serif;
+}
+
+.app-header p {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.08em;
+  font-family: "Helvetica Neue", sans-serif;
+  font-style: italic;
+}
+
+/* ===== Split Layout ===== */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.split-layout {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  height: calc(100vh - 96px);
+}
+
+.panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.panel-form {
+  background: var(--panel-form-bg);
+  animation: slideFromLeft 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.panel-preview {
+  background: var(--panel-preview-bg);
+  animation: slideFromRight 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+@keyframes slideFromLeft {
+  from { transform: translateX(-40px); opacity: 0; }
+  to   { transform: translateX(0);     opacity: 1; }
+}
+
+@keyframes slideFromRight {
+  from { transform: translateX(40px); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+/* Panel Title Bar */
+.panel-title {
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--border);
+  background: var(--white);
+}
+
+.panel-title h2 {
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--mid);
+  font-family: "Helvetica Neue", "Arial", sans-serif;
+}
+
+/* Scrollable inner content */
+.panel-scroll {
+  overflow-y: auto;
+  flex: 1;
+  padding: 24px 28px 32px;
+}
+
+/* Divider */
+.divider {
+  width: 1px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+/* ===== Footer ===== */
+.app-footer {
+  background: var(--black);
+  color: rgba(255,255,255,0.35);
+  text-align: center;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  padding: 10px;
+  font-family: "Helvetica Neue", sans-serif;
+  animation: slideDown 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+.app-footer strong {
+  color: rgba(255,255,255,0.65);
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #ccc; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #aaa; }
